@@ -1,0 +1,31 @@
+const express = require('express');
+const cors = require('cors'); // Evita problemas de bloqueo entre cliente y servidor
+const path = require('path');
+const app = express();
+const PORT = 3000; // El puerto donde correrá tu servidor integrado
+
+// Configuraciones necesarias
+app.use(cors());
+app.use(express.json()); // Permite recibir datos en formato JSON
+
+// SERVIDOR DE ARCHIVOS ESTÁTICOS: 
+// Hace que Express despache automáticamente Clone 1.0.html, classes.js y tus texturas
+app.use(express.static(path.join(__dirname, '/')));
+
+// Tu primera ruta (Endpoint base que ya tenías)
+app.get('/api/datos', (req, res) => {
+    res.json({ mensaje: "¡Hola desde tu servidor integrado!" });
+});
+
+// Ruta maestra de lanzamiento: Abre tu menú principal al entrar a la raíz
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'Clone 1.0.html'));
+});
+
+// Iniciar el servidor
+app.listen(PORT, () => {
+    console.log('=======================================================');
+    console.log(` New Clone Client - SERVIDOR BACKEND ACTIVO`);
+    console.log(` Servidor integrado corriendo en http://localhost:${PORT}`);
+    console.log('=======================================================');
+});
